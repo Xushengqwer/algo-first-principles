@@ -7,69 +7,62 @@ import { SidebarNav } from "./components/SidebarNav";
 import { EPISODE_REGISTRY } from "./episodes/registry";
 import type { EpisodeMeta, LangCode, UiLabels } from "./types";
 
-function parseHashRoute(): { epId: string; lang: LangCode } {
+function parseEpisodeId(): string {
   const raw = window.location.hash.replace(/^#\/?/, "");
-  const [pathPart, queryPart] = raw.split("?");
-  const params = new URLSearchParams(queryPart || "");
-  const langParam = params.get("lang");
-  const lang: LangCode = langParam === "en" ? "en" : "zh";
+  const [pathPart] = raw.split("?");
   const matched = catalog.episodes.find((item) => item.id === pathPart);
-  return { epId: matched ? matched.id : catalog.episodes[0].id, lang };
+  return matched ? matched.id : catalog.episodes[0].id;
 }
 
-function groupByChapter(episodes: EpisodeMeta[], lang: LangCode): Array<[string, EpisodeMeta[]]> {
+function groupByChapter(episodes: EpisodeMeta[]): Array<[string, EpisodeMeta[]]> {
   const grouped = new Map<string, EpisodeMeta[]>();
   for (const ep of episodes) {
-    const key = lang === "zh" ? ep.chapterZh : ep.chapterEn;
-    const list = grouped.get(key) ?? [];
+    const list = grouped.get(ep.chapterZh) ?? [];
     list.push(ep);
-    grouped.set(key, list);
+    grouped.set(ep.chapterZh, list);
   }
   return Array.from(grouped.entries());
 }
 
-function resolveEmbedPath(episode: EpisodeMeta, lang: LangCode): string | undefined {
-  if (lang === "zh") {
-    return episode.embedPathZh ?? episode.embedPath;
+function resolveEmbedPath(episode: EpisodeMeta): string | undefined {
+  const raw = episode.embedPathZh ?? episode.embedPath;
+  if (!raw) {
+    return undefined;
   }
-  return episode.embedPathEn ?? episode.embedPath;
+  const sep = raw.includes("?") ? "&" : "?";
+  return `${raw}${sep}lang=zh`;
 }
 
 export function App() {
-  const initial = parseHashRoute();
-  const [activeId, setActiveId] = useState<string>(initial.epId);
-  const [lang, setLang] = useState<LangCode>(initial.lang);
+  const lang: LangCode = "zh";
+  const [activeId, setActiveId] = useState<string>(parseEpisodeId);
 
   useEffect(() => {
-    window.location.hash = `#/${activeId}?lang=${lang}`;
-  }, [activeId, lang]);
+    window.location.hash = `#/${activeId}`;
+  }, [activeId]);
 
   useEffect(() => {
     const onHashChange = () => {
-      const next = parseHashRoute();
-      setActiveId(next.epId);
-      setLang(next.lang);
+      setActiveId(parseEpisodeId());
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
   const episodes = catalog.episodes as EpisodeMeta[];
-  const chapters = useMemo(() => groupByChapter(episodes, lang), [episodes, lang]);
+  const chapters = useMemo(() => groupByChapter(episodes), [episodes]);
   const activeEpisode = episodes.find((ep) => ep.id === activeId) ?? episodes[0];
   const labels = catalog.ui[lang] as UiLabels;
   const ActiveComponent = EPISODE_REGISTRY[activeEpisode.id] ?? EpisodePlaceholder;
-  const activeEmbedPath = resolveEmbedPath(activeEpisode, lang);
+  const activeEmbedPath = resolveEmbedPath(activeEpisode);
   const isEmbedded = Boolean(activeEmbedPath);
 
   return (
     <div className="app-shell">
       <SidebarNav
         brandTitle={catalog.brand[lang]}
-        lang={lang}
         activeId={activeId}
         chapters={chapters}
-        onSelectLang={setLang}
         onSelectEpisode={setActiveId}
       />
       <main className={`main-stage stage-with-bar${isEmbedded ? " embedded-mode" : ""}`}>
@@ -82,7 +75,7 @@ export function App() {
         {activeEmbedPath ? (
           <EmbeddedLabFrame
             src={activeEmbedPath}
-            title={lang === "zh" ? activeEpisode.titleZh : activeEpisode.titleEn}
+            title={activeEpisode.titleZh}
           />
         ) : (
           <div className="native-stage-body">

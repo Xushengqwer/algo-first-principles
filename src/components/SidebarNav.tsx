@@ -1,42 +1,22 @@
-import type { EpisodeMeta, LangCode } from "../types";
+import type { EpisodeMeta } from "../types";
 
 interface SidebarNavProps {
   brandTitle: string;
-  lang: LangCode;
   activeId: string;
   chapters: Array<[string, EpisodeMeta[]]>;
-  onSelectLang: (lang: LangCode) => void;
   onSelectEpisode: (epId: string) => void;
 }
 
 export function SidebarNav({
   brandTitle,
-  lang,
   activeId,
   chapters,
-  onSelectLang,
   onSelectEpisode,
 }: SidebarNavProps) {
   return (
     <aside className="sidebar">
       <div className="brand-box">
         <h2 className="brand-title">{brandTitle}</h2>
-        <div className="lang-toggle">
-          <button
-            type="button"
-            className={`lang-btn${lang === "zh" ? " active" : ""}`}
-            onClick={() => onSelectLang("zh")}
-          >
-            中文
-          </button>
-          <button
-            type="button"
-            className={`lang-btn${lang === "en" ? " active" : ""}`}
-            onClick={() => onSelectLang("en")}
-          >
-            EN
-          </button>
-        </div>
       </div>
       {chapters.map(([chapterName, items]) => (
         <div key={chapterName}>
@@ -48,7 +28,7 @@ export function SidebarNav({
               className={`ep-nav-btn${ep.id === activeId ? " active" : ""}`}
               onClick={() => onSelectEpisode(ep.id)}
             >
-              <span>{lang === "zh" ? ep.titleZh : ep.titleEn}</span>
+              <span>{ep.titleZh}</span>
               <span className={`status-dot ${ep.ready ? "ready" : "soon"}`} />
             </button>
           ))}
