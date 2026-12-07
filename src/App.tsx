@@ -28,6 +28,13 @@ function groupByChapter(episodes: EpisodeMeta[], lang: LangCode): Array<[string,
   return Array.from(grouped.entries());
 }
 
+function resolveEmbedPath(episode: EpisodeMeta, lang: LangCode): string | undefined {
+  if (lang === "zh") {
+    return episode.embedPathZh ?? episode.embedPath;
+  }
+  return episode.embedPathEn ?? episode.embedPath;
+}
+
 export function App() {
   const initial = parseHashRoute();
   const [activeId, setActiveId] = useState<string>(initial.epId);
@@ -52,7 +59,8 @@ export function App() {
   const activeEpisode = episodes.find((ep) => ep.id === activeId) ?? episodes[0];
   const labels = catalog.ui[lang] as UiLabels;
   const ActiveComponent = EPISODE_REGISTRY[activeEpisode.id] ?? EpisodePlaceholder;
-  const isEmbedded = Boolean(activeEpisode.embedPath);
+  const activeEmbedPath = resolveEmbedPath(activeEpisode, lang);
+  const isEmbedded = Boolean(activeEmbedPath);
 
   return (
     <div className="app-shell">
@@ -65,10 +73,15 @@ export function App() {
         onSelectEpisode={setActiveId}
       />
       <main className={`main-stage stage-with-bar${isEmbedded ? " embedded-mode" : ""}`}>
-        <EpisodeActionBar lang={lang} episode={activeEpisode} labels={labels} />
-        {activeEpisode.embedPath ? (
+        <EpisodeActionBar
+          lang={lang}
+          episode={activeEpisode}
+          labels={labels}
+          activeEmbedPath={activeEmbedPath}
+        />
+        {activeEmbedPath ? (
           <EmbeddedLabFrame
-            src={activeEpisode.embedPath}
+            src={activeEmbedPath}
             title={lang === "zh" ? activeEpisode.titleZh : activeEpisode.titleEn}
           />
         ) : (

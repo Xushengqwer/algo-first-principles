@@ -4,9 +4,10 @@ interface EpisodeActionBarProps {
   lang: LangCode;
   episode: EpisodeMeta;
   labels: UiLabels;
+  activeEmbedPath?: string;
 }
 
-export function EpisodeActionBar({ lang, episode, labels }: EpisodeActionBarProps) {
+export function EpisodeActionBar({ lang, episode, labels, activeEmbedPath }: EpisodeActionBarProps) {
   const title = lang === "zh" ? episode.titleZh : episode.titleEn;
   const chapter = lang === "zh" ? episode.chapterZh : episode.chapterEn;
   const pdfHref = lang === "en" ? episode.pdfEn ?? episode.pdfZh : episode.pdfZh;
@@ -32,9 +33,9 @@ export function EpisodeActionBar({ lang, episode, labels }: EpisodeActionBarProp
             {pdfLabel}
           </a>
         )}
-        {episode.embedPath && (
+        {activeEmbedPath && (
           <a
-            href={episode.embedPath}
+            href={activeEmbedPath}
             target="_blank"
             rel="noopener noreferrer"
             className="action-btn action-btn-outline"

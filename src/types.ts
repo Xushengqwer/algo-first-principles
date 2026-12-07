@@ -10,6 +10,8 @@ export interface EpisodeMeta {
   titleEn: string;
   ready: boolean;
   embedPath?: string;
+  embedPathZh?: string;
+  embedPathEn?: string;
   pdfZh?: string;
   pdfEn?: string;
 }
