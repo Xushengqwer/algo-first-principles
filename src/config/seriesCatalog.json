@@ -1,0 +1,52 @@
+{
+  "brand": {
+    "zh": "算法第一性原理 · 交互实验站",
+    "en": "Algo First Principles · Visual Lab"
+  },
+  "ui": {
+    "zh": {
+      "pdfGuide": "📄 在线看 / 下载本集 PDF 讲义",
+      "pdfGuideFallbackZh": "📄 PDF 复盘讲义（中文）",
+      "openFullscreen": "↗ 全屏独立打开"
+    },
+    "en": {
+      "pdfGuide": "📄 View / Download PDF Study Guide",
+      "pdfGuideFallbackZh": "📄 PDF Study Guide (ZH)",
+      "openFullscreen": "↗ Open Fullscreen"
+    }
+  },
+  "episodes": [
+    { "id": "ep01", "chapterZh": "第一章 绪论", "chapterEn": "Ch.1 Foundations", "titleZh": "EP01 数据结构的基本概念", "titleEn": "EP01 Data Structures & Memory Layout", "ready": true, "pdfZh": "./pdfs/ep01_zh_guide.pdf" },
+    { "id": "ep02", "chapterZh": "第一章 绪论", "chapterEn": "Ch.1 Foundations", "titleZh": "EP02 算法与复杂度分析", "titleEn": "EP02 Big-O & Complexity Analysis", "ready": true, "embedPath": "./labs/ep02/index.html", "pdfZh": "./pdfs/ep02_zh_guide.pdf" },
+    { "id": "ep03", "chapterZh": "第二章 线性表", "chapterEn": "Ch.2 Linear Lists", "titleZh": "EP03 线性表与顺序表", "titleEn": "EP03 Arrays & Dynamic Vectors", "ready": false },
+    { "id": "ep04", "chapterZh": "第二章 线性表", "chapterEn": "Ch.2 Linear Lists", "titleZh": "EP04 单链表与双链表", "titleEn": "EP04 Singly & Doubly Linked Lists", "ready": false },
+    { "id": "ep05", "chapterZh": "第二章 线性表", "chapterEn": "Ch.2 Linear Lists", "titleZh": "EP05 循环/静态链表与双指针模型", "titleEn": "EP05 Circular Lists & Pointer Patterns", "ready": false },
+    { "id": "ep06", "chapterZh": "第三章 栈队列数组", "chapterEn": "Ch.3 Stacks & Queues", "titleZh": "EP06 栈与卡特兰数", "titleEn": "EP06 Stacks & Catalan Sequences", "ready": false },
+    { "id": "ep07", "chapterZh": "第三章 栈队列数组", "chapterEn": "Ch.3 Stacks & Queues", "titleZh": "EP07 循环队列与双端队列", "titleEn": "EP07 Ring Buffers & Deques", "ready": false },
+    { "id": "ep08", "chapterZh": "第三章 栈队列数组", "chapterEn": "Ch.3 Stacks & Queues", "titleZh": "EP08 栈的经典应用与递归消除", "titleEn": "EP08 Shunting-Yard & Call Stacks", "ready": false },
+    { "id": "ep09", "chapterZh": "第三章 栈队列数组", "chapterEn": "Ch.3 Stacks & Queues", "titleZh": "EP09 队列应用：层序/BFS/缓冲区", "titleEn": "EP09 Level-Order, BFS & OS Buffers", "ready": false },
+    { "id": "ep10", "chapterZh": "第三章 栈队列数组", "chapterEn": "Ch.3 Stacks & Queues", "titleZh": "EP10 多维数组与特殊矩阵压缩", "titleEn": "EP10 Multi-D Arrays & Sparse Matrices", "ready": false },
+    { "id": "ep11", "chapterZh": "第四章 串", "chapterEn": "Ch.4 Strings", "titleZh": "EP11 KMP 模式匹配算法", "titleEn": "EP11 KMP String Matching", "ready": false },
+    { "id": "ep12", "chapterZh": "第五章 树与二叉树", "chapterEn": "Ch.5 Trees", "titleZh": "EP12 二叉树核心性质与存储", "titleEn": "EP12 Binary Tree Properties & Storage", "ready": false },
+    { "id": "ep13", "chapterZh": "第五章 树与二叉树", "chapterEn": "Ch.5 Trees", "titleZh": "EP13 遍历还原与线索二叉树", "titleEn": "EP13 Traversals & Reconstruction", "ready": false },
+    { "id": "ep14", "chapterZh": "第五章 树与二叉树", "chapterEn": "Ch.5 Trees", "titleZh": "EP14 树、森林与二叉树转换", "titleEn": "EP14 Trees & Forests Representation", "ready": false },
+    { "id": "ep15", "chapterZh": "第五章 树与二叉树", "chapterEn": "Ch.5 Trees", "titleZh": "EP15 哈夫曼树与前缀编码", "titleEn": "EP15 Huffman Coding & WPL", "ready": false },
+    { "id": "ep16", "chapterZh": "第五章 树与二叉树", "chapterEn": "Ch.5 Trees", "titleZh": "EP16 并查集与路径压缩", "titleEn": "EP16 Disjoint Set Union-Find", "ready": false },
+    { "id": "ep17", "chapterZh": "第五章 树与二叉树", "chapterEn": "Ch.5 Trees", "titleZh": "EP17 堆、O(n)建堆与 Top-K", "titleEn": "EP17 Binary Heaps & Top-K", "ready": false },
+    { "id": "ep18", "chapterZh": "第六章 图", "chapterEn": "Ch.6 Graphs", "titleZh": "EP18 图的概念与四大存储", "titleEn": "EP18 Graph Representations", "ready": false },
+    { "id": "ep19", "chapterZh": "第六章 图", "chapterEn": "Ch.6 Graphs", "titleZh": "EP19 图遍历：BFS 与 DFS", "titleEn": "EP19 Graph BFS & DFS", "ready": false },
+    { "id": "ep20", "chapterZh": "第六章 图", "chapterEn": "Ch.6 Graphs", "titleZh": "EP20 最小生成树 Prim/Kruskal", "titleEn": "EP20 Minimum Spanning Trees", "ready": false },
+    { "id": "ep21", "chapterZh": "第六章 图", "chapterEn": "Ch.6 Graphs", "titleZh": "EP21 最短路径 Dijkstra/Floyd", "titleEn": "EP21 Dijkstra & Floyd-Warshall", "ready": false },
+    { "id": "ep22", "chapterZh": "第六章 图", "chapterEn": "Ch.6 Graphs", "titleZh": "EP22 DAG、拓扑排序与关键路径", "titleEn": "EP22 DAGs & Topological Sort", "ready": false },
+    { "id": "ep23", "chapterZh": "第七章 查找", "chapterEn": "Ch.7 Search", "titleZh": "EP23 顺序、折半判定树与分块", "titleEn": "EP23 Binary Search & Decision Trees", "ready": false },
+    { "id": "ep24", "chapterZh": "第七章 查找", "chapterEn": "Ch.7 Search", "titleZh": "EP24 BST 与 AVL 四大旋转", "titleEn": "EP24 BST & AVL Tree Rotations", "ready": false },
+    { "id": "ep25", "chapterZh": "第七章 查找", "chapterEn": "Ch.7 Search", "titleZh": "EP25 红黑树原理与插入调整", "titleEn": "EP25 Red-Black Trees Demystified", "ready": false },
+    { "id": "ep26", "chapterZh": "第七章 查找", "chapterEn": "Ch.7 Search", "titleZh": "EP26 B 树与 B+ 树索引底座", "titleEn": "EP26 B-Trees & B+ Trees", "ready": false },
+    { "id": "ep27", "chapterZh": "第七章 查找", "chapterEn": "Ch.7 Search", "titleZh": "EP27 散列表冲突与 ASL 避坑", "titleEn": "EP27 Hash Tables & Collisions", "ready": false },
+    { "id": "ep28", "chapterZh": "第八章 排序", "chapterEn": "Ch.8 Sorting", "titleZh": "EP28 插入、希尔、冒泡与快排", "titleEn": "EP28 Insertion, Shell & Quicksort", "ready": false },
+    { "id": "ep29", "chapterZh": "第八章 排序", "chapterEn": "Ch.8 Sorting", "titleZh": "EP29 堆排、归并、基数与总对比", "titleEn": "EP29 Heapsort, Mergesort & Radix", "ready": false },
+    { "id": "ep30", "chapterZh": "第八章 排序", "chapterEn": "Ch.8 Sorting", "titleZh": "EP30 外部排序与败者树", "titleEn": "EP30 External Merge & Loser Trees", "ready": false },
+    { "id": "ep31", "chapterZh": "第九章 算法套路", "chapterEn": "Ch.9 Patterns", "titleZh": "EP31 哈希计数、双指针与分治", "titleEn": "EP31 Hash, Two-Pointers & Quickselect", "ready": false },
+    { "id": "ep32", "chapterZh": "第九章 算法套路", "chapterEn": "Ch.9 Patterns", "titleZh": "EP32 贪心、动态规划与回溯", "titleEn": "EP32 Greedy, DP & Backtracking", "ready": false }
+  ]
+}

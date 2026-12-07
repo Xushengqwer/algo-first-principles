@@ -1,0 +1,69 @@
+{
+  "baseAddress": 4096,
+  "elementBytes": 64,
+  "cellCount": 8,
+  "hashBucketCount": 7,
+  "initialHashKeys": [1088042, 2826503, 1004096],
+  "matrixColumns": {
+    "zh": ["顺序存储", "链式存储", "索引存储", "散列存储"],
+    "en": ["Sequential", "Linked", "Indexed", "Hash"]
+  },
+  "matrixRows": [
+    {
+      "labelZh": "集合 Set",
+      "labelEn": "Set",
+      "cellsZh": ["位图 BitSet", "链式集合桶", "红黑树 Set", "HashSet"],
+      "cellsEn": ["BitSet Array", "Linked Bucket", "RB-Tree Set", "HashSet"]
+    },
+    {
+      "labelZh": "线性 1:1",
+      "labelEn": "Linear 1:1",
+      "cellsZh": ["顺序表 Array", "单/双链表", "索引顺序表", "散列环形队列"],
+      "cellsEn": ["Array / Vector", "Linked List", "Indexed Seq", "Hashed Queue"]
+    },
+    {
+      "labelZh": "树形 1:N",
+      "labelEn": "Tree 1:N",
+      "cellsZh": ["完全二叉树/堆", "二叉链表", "B+树索引", "散列前缀树"],
+      "cellsEn": ["Binary Heap", "Node Pointers", "B+ Tree Index", "Hashed Trie"]
+    },
+    {
+      "labelZh": "图状 M:N",
+      "labelEn": "Graph M:N",
+      "cellsZh": ["邻接矩阵", "邻接表/十字链", "图索引引擎", "分布式图分片"],
+      "cellsEn": ["Adj. Matrix", "Adj. List", "Graph Index", "Sharded Graph"]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": 1,
+      "questionZh": "在数据结构中，数据的【基本单位】和【不可分割的最小单位】分别是什么？",
+      "questionEn": "In classic data modeling, what are the basic unit (whole record) vs indivisible smallest field?",
+      "optionsZh": ["A. 数据项、数据元素", "B. 数据元素、数据项", "C. 数据对象、数据元素", "D. 数据元素、字节"],
+      "optionsEn": ["A. Data Item, Data Element", "B. Data Element, Data Item", "C. Data Object, Data Element", "D. Data Element, Byte"],
+      "answerIndex": 1,
+      "explainZh": "数据元素（整份病历）是作为整体处理的基本单位；数据项（如心率字段）才是最小不可分割单位。",
+      "explainEn": "A Data Element (full patient struct) is handled as one unit; a Data Item (single field like heart_rate) is the atomic smallest piece."
+    },
+    {
+      "id": 2,
+      "questionZh": "以下四个术语中，哪一个属于【物理存储结构】而非逻辑结构？",
+      "questionEn": "Which of these 4 concepts explicitly binds a physical storage layout rather than a pure logical structure?",
+      "optionsZh": ["A. 有序表", "B. 栈与队列", "C. 散列表（哈希表）", "D. 二叉排序树"],
+      "optionsEn": ["A. Sorted List", "B. Stack & Queue", "C. Hash Table", "D. Binary Search Tree"],
+      "answerIndex": 2,
+      "explainZh": "有序表、栈队列、二叉排序树均只定义逻辑规则，可用数组也可用链表实现；唯独散列表直接绑定散列物理存储。",
+      "explainEn": "Sorted lists, stacks/queues, and BSTs define logical behavior implementable on arrays or pointers; Hash Tables bind hash-addressed storage."
+    },
+    {
+      "id": 3,
+      "questionZh": "关于逻辑结构与物理存储结构的关系，哪项完全正确？",
+      "questionEn": "Which statement about Logical Structure vs Physical Storage is completely true?",
+      "optionsZh": ["A. 一种逻辑结构只能对应一种存储", "B. 链式存储只能表示线性结构", "C. 逻辑独立于存储，存储决定操作效率", "D. 顺序存储增删永远快于链式"],
+      "optionsEn": ["A. Each logical structure has one storage", "B. Linked storage only fits linear lists", "C. Logic is independent; storage dictates speed", "D. Sequential inserts always beat linked"],
+      "answerIndex": 2,
+      "explainZh": "逻辑与存储正交独立（如完全二叉树可用 0 基数组存成二叉堆），但底层物理存储直接决定了 100s vs 10μs 的效率差距。",
+      "explainEn": "Logic and storage are orthogonal (e.g., heaps live in flat arrays), while physical storage directly determines operation latency."
+    }
+  ]
+}
